@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rumo à Final da Língua Portuguesa — Aula de Revisão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grass:#0b6e4f;
+    --grass-light:#1d9b6c;
+    --grass-line: rgba(255,255,255,.12);
+    --gold:#f0c43c;
+    --night:#0c1b2a;
+    --night-2:#16314a;
+    --cream:#f8f4e9;
+    --ink:#0e2a20;
+    --red:#e6534a;
+    --line:#d8e6dd;
+    --shadow: 0 10px 30px rgba(12,27,42,.18);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    margin:0;
+  }
+  .num{font-family:'Oswald', sans-serif;}
+
+  /* ===== HEADER / SCOREBOARD ===== */
+  header{
+    background:
+      radial-gradient(circle at 18% -10%, rgba(240,196,60,.18), transparent 45%),
+      radial-gradient(circle at 85% 110%, rgba(29,155,108,.35), transparent 50%),
+      linear-gradient(160deg, var(--night) 0%, var(--night-2) 100%);
+    color:var(--cream);
+    padding:2.4rem 1.5rem 1.6rem;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 78px, rgba(255,255,255,.025) 78px 79px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'Oswald',sans-serif;
+    font-size:.78rem;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:.6rem;
+  }
+  header h1{
+    font-size:clamp(2rem, 6vw, 3.4rem);
+    line-height:1.05;
+    max-width:14ch;
+  }
+  header h1 span{color:var(--gold);}
+  .subtitle{
+    margin-top:.8rem;
+    font-size:1rem;
+    color:#cfe3d8;
+    max-width:48ch;
+  }
+
+  /* Scoreboard widget */
+  .scoreboard{
+    margin-top:1.8rem;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.9rem;
+    align-items:stretch;
+  }
+  .sb-block{
+    background:rgba(0,0,0,.28);
+    border:1px solid rgba(240,196,60,.25);
+    border-radius:10px;
+    padding:.7rem 1.1rem;
+    min-width:120px;
+    text-align:center;
+  }
+  .sb-block .label{
+    font-size:.65rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#9fb8ad;
+    font-family:'Oswald',sans-serif;
+    margin-bottom:.25rem;
+  }
+  .sb-block .value{
+    font-family:'Oswald',sans-serif;
+    font-size:1.6rem;
+    font-weight:600;
+    color:var(--cream);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:1px;
+  }
+  .sb-block.clock .value{color:var(--gold);}
+
+  /* ===== MATCH TIMELINE ===== */
+  .timeline-wrap{
+    background:var(--ink);
+    padding:.9rem 1.5rem;
+    position:sticky; top:0; z-index:10;
+    box-shadow:var(--shadow);
+  }
+  .timeline{
+    max-width:1000px;
+    margin:0 auto;
+    display:flex;
+    border-radius:8px;
+    overflow:hidden;
+    height:46px;
+    font-family:'Oswald',sans-serif;
+  }
+  .timeline a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:var(--cream);
+    text-decoration:none;
+    font-size:.72rem;
+    text-align:center;
+    line-height:1.25;
+    border-right:2px solid rgba(255,255,255,.15);
+    transition:filter .15s ease;
+    padding:0 .25rem;
+  }
+  .timeline a:last-child{border-right:none;}
+  .timeline a:hover{filter:brightness(1.25);}
+  .timeline a strong{font-size:.78rem; letter-spacing:1px;}
+  .t-1{background:#3a5a8c; flex:5;}
+  .t-2{background:var(--grass); flex:15;}
+  .t-3{background:#7a6a23; flex:5;}
+  .t-4{background:var(--grass-light); flex:15;}
+  .t-5{background:#8c4a3a; flex:10;}
+  .t-6{background:var(--red); flex:5;}
+
+  /* ===== MAIN ===== */
+  main{max-width:1000px; margin:0 auto; padding:0 1.5rem 4rem;}
+
+  section.period{
+    margin-top:2.6rem;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    scroll-margin-top:70px;
+  }
+  .period-head{
+    padding:1.1rem 1.6rem;
+    color:var(--cream);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:.5rem;
+  }
+  .period-head h2{font-size:clamp(1.3rem,4vw,1.9rem);}
+  .period-head .duration{
+    font-family:'Oswald',sans-serif;
+    background:rgba(0,0,0,.22);
+    padding:.3rem .8rem;
+    border-radius:999px;
+    font-size:.85rem;
+    letter-spacing:1px;
+  }
+  .period-body{
+    background:#fff;
+    padding:1.6rem;
+  }
+  /* pitch-stripe background for some heads */
+  .stripe-grass{
+    background:repeating-linear-gradient(135deg, var(--grass) 0 38px, var(--grass-light) 38px 76px);
+  }
+  .stripe-blue{
+    background:linear-gradient(135deg, #3a5a8c, #2c4368);
+  }
+  .stripe-gold{
+    background:linear-gradient(135deg, #b9941f, #846c14);
+  }
+  .stripe-red{
+    background:linear-gradient(135deg, var(--red), #a8362f);
+  }
+
+  /* Theory cards (lineup style) */
+  .lineup{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:1rem;
+    margin:1.2rem 0;
+  }
+  .player-card{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:1rem 1.1rem;
+    background:linear-gradient(180deg, #fff, #f4f9f6);
+    position:relative;
+  }
+  .player-card .num{
+    position:absolute; top:.7rem; right:.9rem;
+    font-size:1.4rem; font-weight:600; color:var(--line);
+  }
+  .player-card h3{
+    font-size:1.05rem;
+    color:var(--grass);
+    margin-bottom:.35rem;
+  }
+  .player-card p{margin:.3rem 0; font-size:.93rem;}
+  .player-card .ex{
+    margin-top:.5rem;
+    font-style:italic;
+    font-size:.88rem;
+    background:#fff8e0;
+    border-left:3px solid var(--gold);
+    padding:.4rem .6rem;
+    border-radius:0 6px 6px 0;
+  }
+
+  /* Exercise list */
+  .exercise{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:1rem 1.2rem;
+    margin:.9rem 0;
+    background:#fbfdfc;
+  }
+  .exercise .q-tag{
+    font-family:'Oswald',sans-serif;
+    font-size:.7rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#fff;
+    background:var(--grass);
+    padding:.15rem .6rem;
+    border-radius:999px;
+    display:inline-block;
+    margin-bottom:.5rem;
+  }
+  .exercise p.statement{font-size:1rem; margin:.4rem 0 .6rem;}
+  details.var{
+    margin-top:.5rem;
+    border-top:1px dashed var(--line);
+    padding-top:.5rem;
+  }
+  details.var summary{
+    cursor:pointer;
+    font-family:'Oswald',sans-serif;
+    font-size:.78rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--red);
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:.4rem;
+  }
+  details.var summary::before{
+    content:"▶";
+    font-size:.6rem;
+    transition:transform .15s ease;
+  }
+  details.var[open] summary::before{transform:rotate(90deg);}
+  details.var summary::-webkit-details-marker{display:none;}
+  .answer{
+    margin-top:.5rem;
+    background:#eefaf3;
+    border:1px solid #c9ecd9;
+    border-radius:8px;
+    padding:.6rem .8rem;
+    font-size:.93rem;
+  }
+  .answer strong{color:var(--grass);}
+
+  /* News article box for interpretation */
+  .news{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:1.1rem 1.3rem;
+    margin-bottom:1.2rem;
+    position:relative;
+  }
+  .news .tag{
+    position:absolute; top:-12px; left:18px;
+    background:var(--red); color:#fff;
+    font-family:'Oswald',sans-serif;
+    font-size:.7rem; letter-spacing:2px;
+    padding:.25rem .7rem; border-radius:999px;
+    text-transform:uppercase;
+  }
+  .news h4{font-size:1.1rem; color:var(--ink); margin:.4rem 0 .6rem;}
+  .news p{font-size:.96rem; margin:.4rem 0;}
+
+  /* Recap / final whistle */
+  .recap-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:1rem;
+    margin-top:1rem;
+  }
+  .recap-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:1rem;
+    text-align:center;
+  }
+  .recap-card .icon{font-size:1.8rem; display:block; margin-bottom:.4rem;}
+  .recap-card h4{font-size:.95rem; color:var(--grass); margin-bottom:.3rem;}
+  .recap-card p{font-size:.85rem; margin:0;}
+
+  footer{
+    text-align:center;
+    padding:1.6rem;
+    font-size:.8rem;
+    color:#7a8a82;
+    font-family:'Oswald',sans-serif;
+    letter-spacing:1px;
+  }
+
+  @media (max-width:640px){
+    .timeline a strong{font-size:.65rem;}
+    .timeline a{font-size:.6rem;}
+    .scoreboard{gap:.6rem;}
+    .sb-block{min-width:100px; padding:.5rem .7rem;}
+    .sb-block .value{font-size:1.2rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Língua Portuguesa · 1º ano · Ensino Médio</div>
+  <h1>Rumo à <span>final</span>: revisão geral antes do apito</h1>
+  <p class="subtitle">Uma aula-treino de 50 minutos para afinar três fundamentos: período simples, tempos verbais e interpretação de texto — tudo embalado pelo clima da Copa do Mundo.</p>
+
+  <div class="scoreboard">
+    <div class="sb-block clock">
+      <div class="label">Tempo de jogo</div>
+      <div class="value">50:00</div>
+    </div>
+    <div class="sb-block">
+      <div class="label">Conteúdos</div>
+      <div class="value">3</div>
+    </div>
+    <div class="sb-block">
+      <div class="label">1º Tempo</div>
+      <div class="value">Período Simples</div>
+    </div>
+    <div class="sb-block">
+      <div class="label">2º Tempo</div>
+      <div class="value">Tempos Verbais</div>
+    </div>
+    <div class="sb-block">
+      <div class="label">Prorrogação</div>
+      <div class="value">Interpretação</div>
+    </div>
+  </div>
+</header>
+
+<nav class="timeline-wrap">
+  <div class="timeline">
+    <a class="t-1" href="#apito-inicial"><strong>0–5 min</strong>Apito inicial</a>
+    <a class="t-2" href="#periodo-simples"><strong>5–20 min</strong>1º Tempo</a>
+    <a class="t-3" href="#intervalo"><strong>20–25 min</strong>Intervalo</a>
+    <a class="t-4" href="#tempos-verbais"><strong>25–40 min</strong>2º Tempo</a>
+    <a class="t-5" href="#interpretacao"><strong>40–50 min</strong>Prorrogação</a>
+    <a class="t-6" href="#apito-final"><strong>Fechamento</strong>Apito final</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- APITO INICIAL -->
+  <section class="period" id="apito-inicial">
+    <div class="period-head stripe-blue">
+      <h2>Apito inicial — aquecimento</h2>
+      <span class="duration">5 minutos</span>
+    </div>
+    <div class="period-body">
+      <p>Vamos começar com esta manchete: <em>"Seleção brasileira vence nos pênaltis e garante vaga na semifinal da Copa."</em></p>
+      <p>Pense um pouco:</p>
+      <ul>
+        <li>Quantas orações você consegue identificar nessa manchete? Quantos verbos ela tem?</li>
+        <li>Em que tempo verbal essa frase está escrita?</li>
+        <li>O que essa manchete <strong>não</strong> diz, mas dá para imaginar?</li>
+      </ul>
+      <p>Essas três perguntas resumem os três times que entram em campo hoje: <strong>período simples</strong> (estrutura da oração), <strong>tempos verbais</strong> (quando a ação acontece) e <strong>interpretação de texto</strong> (o que está implícito).</p>
+    </div>
+  </section>
+
+  <!-- 1º TEMPO: PERÍODO SIMPLES -->
+  <section class="period" id="periodo-simples">
+    <div class="period-head stripe-grass">
+      <h2>1º Tempo — Período simples</h2>
+      <span class="duration">15 minutos</span>
+    </div>
+    <div class="period-body">
+      <p><strong>Conceito de jogo:</strong> período simples é aquele formado por <strong>apenas uma oração</strong>, ou seja, com <strong>um único verbo ou uma única locução verbal</strong>. Toda oração se organiza em <strong>sujeito</strong> (de quem se fala) e <strong>predicado</strong> (o que se fala sobre ele).</p>
+
+      <h3 style="margin-top:1.2rem; color:var(--grass); font-size:1.1rem;">Escalação: tipos de sujeito</h3>
+      <div class="lineup">
+        <div class="player-card">
+          <span class="num">1</span>
+          <h3>Sujeito simples</h3>
+          <p>Tem apenas <strong>um núcleo</strong>.</p>
+          <p class="ex">"O artilheiro comemorou o gol."</p>
+        </div>
+        <div class="player-card">
+          <span class="num">2</span>
+          <h3>Sujeito composto</h3>
+          <p>Tem <strong>dois ou mais núcleos</strong>.</p>
+          <p class="ex">"Brasil e Argentina disputam a final."</p>
+        </div>
+        <div class="player-card">
+          <span class="num">3</span>
+          <h3>Sujeito oculto (desinencial)</h3>
+          <p>Não aparece na frase, mas é identificado pela <strong>terminação do verbo</strong>.</p>
+          <p class="ex">"Comemoramos o título com a torcida." (nós)</p>
+        </div>
+        <div class="player-card">
+          <span class="num">4</span>
+          <h3>Sujeito indeterminado</h3>
+          <p>Existe, mas <strong>não é possível identificar quem é</strong>.</p>
+          <p class="ex">"Avisaram que o jogo vai atrasar."</p>
+        </div>
+        <div class="player-card">
+          <span class="num">5</span>
+          <h3>Oração sem sujeito</h3>
+          <p>Verbos como <strong>haver</strong> (existir), <strong>fazer</strong> (tempo) e verbos de fenômenos da natureza não têm sujeito.</p>
+          <p class="ex">"Houve uma grande festa após o jogo." / "Choveu durante a partida."</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:1.2rem; color:var(--grass); font-size:1.1rem;">Escalação: tipos de predicado</h3>
+      <div class="lineup">
+        <div class="player-card">
+          <span class="num">6</span>
+          <h3>Predicado verbal</h3>
+          <p>O núcleo é um <strong>verbo de ação</strong>, que indica algo que o sujeito faz ou sofre.</p>
+          <p class="ex">"O atacante marcou o gol decisivo."</p>
+        </div>
+        <div class="player-card">
+          <span class="num">7</span>
+          <h3>Predicado nominal</h3>
+          <p>O núcleo é um <strong>nome (predicativo)</strong>, ligado ao sujeito por um <strong>verbo de ligação</strong> (ser, estar, ficar, parecer, permanecer...).</p>
+          <p class="ex">"O estádio está lotado."</p>
+        </div>
+        <div class="player-card">
+          <span class="num">8</span>
+          <h3>Predicado verbo-nominal</h3>
+          <p>Tem <strong>dois núcleos</strong>: um verbo de ação e um predicativo (do sujeito ou do objeto).</p>
+          <p class="ex">"O goleiro saiu exausto do campo."</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:1.4rem; color:var(--grass); font-size:1.1rem;">Atividades — bola rolando</h3>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 1</span>
+        <p class="statement">Classifique o sujeito da oração: <em>"Os jogadores e a comissão técnica comemoraram juntos no gramado."</em></p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer"><strong>Sujeito composto</strong> — "os jogadores" e "a comissão técnica" são dois núcleos. Predicado verbal, pois "comemoraram" é verbo de ação.</div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 2</span>
+        <p class="statement">Classifique o predicado da oração: <em>"O técnico permaneceu calmo durante a prorrogação."</em></p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer"><strong>Predicado nominal</strong> — "permaneceu" é verbo de ligação e "calmo" é o predicativo do sujeito (núcleo do predicado).</div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 3</span>
+        <p class="statement">Identifique o sujeito (ou justifique sua ausência): <em>"Há grandes chances de pênaltis nesta final."</em></p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer"><strong>Oração sem sujeito.</strong> O verbo "haver" no sentido de "existir" é impessoal e não admite sujeito.</div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 4 — desafio</span>
+        <p class="statement">Reescreva a oração <em>"O zagueiro saiu machucado de campo"</em> trocando o predicado verbo-nominal por um <strong>predicado verbal</strong> e por um <strong>predicado nominal</strong>, mantendo o sentido o mais próximo possível.</p>
+        <details class="var">
+          <summary>Revisão do VAR (sugestão de resposta)</summary>
+          <div class="answer">
+            <strong>Verbal:</strong> "O zagueiro se machucou e saiu de campo."<br>
+            <strong>Nominal:</strong> "O zagueiro estava machucado ao sair de campo."
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERVALO -->
+  <section class="period" id="intervalo">
+    <div class="period-head stripe-gold">
+      <h2>Intervalo tático</h2>
+      <span class="duration">5 minutos</span>
+    </div>
+    <div class="period-body">
+      <p>Pausa rápida para "trocar de campo": escreva, em uma frase curta, <strong>uma jogada do 1º tempo</strong> — ou seja, um exemplo próprio de oração com sujeito composto, oculto ou oração sem sujeito, usando vocabulário de futebol/Copa.</p>
+      <p>Depois, classifique o sujeito e o predicado da frase que você criou.</p>
+      <p><strong>Gancho para o 2º tempo:</strong> agora pense: em que tempo verbal essa frase está? Como ela ficaria no passado e no futuro?</p>
+    </div>
+  </section>
+
+  <!-- 2º TEMPO: TEMPOS VERBAIS -->
+  <section class="period" id="tempos-verbais">
+    <div class="period-head stripe-grass">
+      <h2>2º Tempo — Tempos verbais</h2>
+      <span class="duration">15 minutos</span>
+    </div>
+    <div class="period-body">
+      <p><strong>Conceito de jogo:</strong> os tempos verbais do <strong>modo indicativo</strong> situam a ação no tempo: presente, passado ou futuro. Cada tempo carrega uma "narração" diferente da partida.</p>
+
+      <div class="lineup">
+        <div class="player-card">
+          <span class="num">1</span>
+          <h3>Presente</h3>
+          <p>Ação que ocorre <strong>agora</strong> ou que é <strong>habitual</strong>.</p>
+          <p class="ex">"O Brasil joga hoje contra a Croácia." / "A torcida sempre canta o hino."</p>
+        </div>
+        <div class="player-card">
+          <span class="num">2</span>
+          <h3>Pretérito perfeito</h3>
+          <p>Ação <strong>concluída</strong> no passado.</p>
+          <p class="ex">"O Brasil venceu a Copa de 2002."</p>
+        </div>
+        <div class="player-card">
+          <span class="num">3</span>
+          <h3>Pretérito imperfeito</h3>
+          <p>Ação <strong>habitual ou contínua</strong> no passado, sem indicar fim.</p>
+          <p class="ex">"Antigamente, os jogadores treinavam menos horas por dia."</p>
+        </div>
+        <div class="player-card">
+          <span class="num">4</span>
+          <h3>Futuro do presente</h3>
+          <p>Ação que <strong>ainda vai acontecer</strong>.</p>
+          <p class="ex">"A seleção disputará a próxima Copa do Mundo."</p>
+        </div>
+        <div class="player-card">
+          <span class="num">5</span>
+          <h3>Futuro do pretérito</h3>
+          <p>Ação <strong>hipotética ou condicional</strong> — o que aconteceria "se".</p>
+          <p class="ex">"Se o time treinasse mais cobranças, venceria os pênaltis."</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:1.2rem; color:var(--grass); font-size:1.1rem;">Atividades — bola rolando</h3>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 1</span>
+        <p class="statement">Identifique o tempo verbal destacado: <em>"Quando criança, o jogador <u>sonhava</u> em vestir a camisa da seleção."</em></p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer"><strong>Pretérito imperfeito do indicativo</strong> — indica uma ação repetida/contínua no passado, sem marcar quando terminou.</div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 2</span>
+        <p class="statement">Complete a frase com o verbo "marcar" no <strong>futuro do presente</strong>: <em>"Se continuar nesse ritmo, o atacante ______ mais de dez gols na competição."</em></p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer"><strong>"marcará"</strong> — futuro do presente do indicativo, 3ª pessoa do singular.</div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 3</span>
+        <p class="statement">Reescreva a frase no <strong>pretérito perfeito</strong>: <em>"A seleção comemora o título no gramado."</em></p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer"><strong>"A seleção comemorou o título no gramado."</strong></div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 4 — desafio</span>
+        <p class="statement">Transforme em <strong>futuro do pretérito</strong>, criando uma hipótese: <em>"O time vence a final."</em> → "Se o time jogasse bem, ele ______ a final."</p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer"><strong>"venceria"</strong> — futuro do pretérito, indicando uma ação condicionada a uma hipótese ("se jogasse bem").</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRORROGAÇÃO: INTERPRETAÇÃO -->
+  <section class="period" id="interpretacao">
+    <div class="period-head stripe-red">
+      <h2>Prorrogação — Interpretação de texto</h2>
+      <span class="duration">10 minutos</span>
+    </div>
+    <div class="period-body">
+      <p>Leia a notícia abaixo e responda às questões. Aproveite para retomar, nas suas respostas, os conteúdos do 1º e do 2º tempo (tipos de oração e tempos verbais).</p>
+
+      <div class="news">
+        <span class="tag">Última hora</span>
+        <h4>Brasil vence nos pênaltis e garante vaga na semifinal</h4>
+        <p>A seleção brasileira venceu, na noite de ontem, o jogo mais difícil da competição até agora. Depois de um empate emocionante no tempo normal, a decisão foi para os pênaltis. O goleiro brasileiro defendeu duas cobranças e se tornou o herói da partida. A torcida, que lotava o estádio, não parou de cantar nem por um minuto.</p>
+        <p>Apesar da vitória, o técnico alertou: "Ainda há muito trabalho pela frente. Se quisermos chegar à final, precisaremos corrigir erros de marcação." Para o próximo jogo, dois jogadores que estavam machucados poderão retornar, o que deve fortalecer o time.</p>
+      </div>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 1 — literal</span>
+        <p class="statement">Segundo o texto, como o jogo foi decidido?</p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer">O jogo terminou empatado no tempo normal e foi decidido <strong>nos pênaltis</strong>, com o goleiro brasileiro defendendo duas cobranças.</div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 2 — inferencial</span>
+        <p class="statement">O texto não diz diretamente que a torcida estava emocionada, mas há uma pista que sugere isso. Qual é essa pista e o que ela permite inferir?</p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer">A pista é a frase "a torcida [...] não parou de cantar nem por um minuto", que permite inferir que o público estava muito empolgado/emocionado com a partida, mesmo sem o texto afirmar isso explicitamente.</div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 3 — vocabulário em contexto</span>
+        <p class="statement">No trecho "se tornou o herói da partida", a palavra <strong>"herói"</strong> está sendo usada em sentido literal ou figurado? Explique.</p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer"><strong>Sentido figurado.</strong> O goleiro não é um herói de fato (no sentido de salvar vidas), mas teve uma atuação decisiva e admirável, comparável à de um herói.</div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 4 — gramática + texto</span>
+        <p class="statement">Releia a fala do técnico: <em>"Se quisermos chegar à final, precisaremos corrigir erros de marcação."</em> Identifique o tempo verbal de "precisaremos" e explique por que esse tempo combina com o sentido da frase.</p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer"><strong>Futuro do presente.</strong> O verbo indica uma ação que ainda vai acontecer, condicionada à hipótese apresentada por "se quisermos" — por isso o futuro combina com o tom de meta/objetivo da fala do técnico.</div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <span class="q-tag">Questão 5 — análise sintática</span>
+        <p class="statement">Na oração "O goleiro brasileiro defendeu duas cobranças", classifique o sujeito e o tipo de predicado.</p>
+        <details class="var">
+          <summary>Revisão do VAR (ver resposta)</summary>
+          <div class="answer"><strong>Sujeito simples</strong> ("o goleiro brasileiro") e <strong>predicado verbal</strong> (núcleo "defendeu", verbo de ação).</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- APITO FINAL -->
+  <section class="period" id="apito-final">
+    <div class="period-head stripe-blue">
+      <h2>Apito final — fechamento</h2>
+      <span class="duration">5 minutos</span>
+    </div>
+    <div class="period-body">
+      <p>Para encerrar, vamos relembrar os três "gols" da aula:</p>
+      <div class="recap-grid">
+        <div class="recap-card">
+          <span class="icon">🥅</span>
+          <h4>Período simples</h4>
+          <p>Uma oração = um verbo. Sujeito (simples, composto, oculto, indeterminado ou inexistente) + predicado (verbal, nominal ou verbo-nominal).</p>
+        </div>
+        <div class="recap-card">
+          <span class="icon">⏱️</span>
+          <h4>Tempos verbais</h4>
+          <p>Presente, pretérito perfeito, pretérito imperfeito, futuro do presente e futuro do pretérito situam a ação no tempo.</p>
+        </div>
+        <div class="recap-card">
+          <span class="icon">🔍</span>
+          <h4>Interpretação de texto</h4>
+          <p>Ler nas entrelinhas: informações literais, inferências, vocabulário em contexto e a relação entre gramática e sentido.</p>
+        </div>
+      </div>
+      <p style="margin-top:1.2rem;"><strong>Tarefa para casa (cartão amarelo de aviso 😉):</strong> escolha uma notícia esportiva (impressa ou online), sublinhe três orações e classifique sujeito, predicado e tempo verbal de cada uma.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Aula de revisão · Língua Portuguesa · 1º ano do Ensino Médio · Tema: Copa do Mundo
+</footer>
+
+</body>
+</html>
